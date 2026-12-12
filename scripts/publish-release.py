@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish a G-AcidBase release: the GitHub release and the assets on its row.
 
-    python scripts/publish-release.py --tag v1.1.1 \
+    python scripts/publish-release.py --tag v1.1.2 \
         --notes-from-changelog ../goasynth-site/tools/gacidbase/CHANGELOG.md
     python scripts/publish-release.py --verify
 
@@ -44,8 +44,8 @@ VERSION_RE = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 OWNER_REPO = "DakaGoa/G-AcidBase"
 API = f"https://api.github.com/repos/{OWNER_REPO}"
 UPLOADS = f"https://uploads.github.com/repos/{OWNER_REPO}"
-FEED_URL = "https://dakagoa.github.io/GoaSynth/gacidbase/version.json"
-SITE_URL = "https://dakagoa.github.io/GoaSynth/gacidbase/"
+FEED_URL = "https://dakagoa.com/gacidbase/version.json"
+SITE_URL = "https://dakagoa.com/gacidbase/"
 ZIP_NAME = "G-AcidBase-Windows-x64.zip"
 
 

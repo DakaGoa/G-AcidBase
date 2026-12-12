@@ -29,9 +29,9 @@ assert header[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', header[16:24]
 # unpackageable. Packaging still reads the feed, so a malformed or relocated one
 # is caught now rather than after the upload.
 version = re.search(r'project\(GAcidBase VERSION ([0-9.]+)', (root / 'CMakeLists.txt').read_text()).group(1)
-feed_url = 'https://dakagoa.github.io/GoaSynth/gacidbase/version.json'
+feed_url = 'https://dakagoa.com/gacidbase/version.json'
 feed = json.loads(urllib.request.urlopen(feed_url, timeout=20).read())
-assert feed.get('url') == 'https://dakagoa.github.io/GoaSynth/gacidbase/', 'the feed points somewhere other than the product page'
+assert feed.get('url') == 'https://dakagoa.com/gacidbase/', 'the feed points somewhere other than the product page'
 if feed.get('latest') != version:
     print(f'note: {feed_url} says latest={feed.get("latest")}, this build is {version} - '
           'publish-release.py --verify requires the feed to name it before the release is done')
@@ -129,7 +129,7 @@ with_commas = lambda count: f'{count:,}'
 (dist / setup_sums_name).write_text(f'{setup_sha}  {setup_name}\n', encoding='utf-8', newline='\n')
 (dist / sums_name).write_text(f"""# G-AcidBase {version} - checksums for the published downloads
 #
-# Site and install notes: https://dakagoa.github.io/GoaSynth/gacidbase/
+# Site and install notes: https://dakagoa.com/gacidbase/
 # Source: https://github.com/DakaGoa/G-AcidBase
 #
 # Check the file you downloaded, in the folder it landed in:

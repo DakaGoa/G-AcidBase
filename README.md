@@ -29,7 +29,7 @@ The header mark is animated on top of that artwork. One cycle lasts exactly one 
 
 ### Updates
 
-On its **first editor opening**, G-AcidBase automatically reads one anonymous `GET` of `https://dakagoa.github.io/GoaSynth/gacidbase/version.json` on a background thread. It shows a dialog **only when a newer release exists**; current, invalid and unreachable feeds stay silent. One session means one plugin processor instance's lifetime: closing/reopening the window, changing presets or restarting audio does not repeat the automatic request. If an update arrives while the window is closed, its notification waits for reopening and appears once. New instances get their own check. No session flag is saved in presets, and there are no automatic retries.
+On its **first editor opening**, G-AcidBase automatically reads one anonymous `GET` of `https://dakagoa.com/gacidbase/version.json` on a background thread. It shows a dialog **only when a newer release exists**; current, invalid and unreachable feeds stay silent. One session means one plugin processor instance's lifetime: closing/reopening the window, changing presets or restarting audio does not repeat the automatic request. If an update arrives while the window is closed, its notification waits for reopening and appears once. New instances get their own check. No session flag is saved in presets, and there are no automatic retries.
 
 **TOOLS → CHECK FOR UPDATES** remains an explicit fresh check and always answers in a dialog over the plugin window: the feed could not be reached, a newer release is available, or you are up to date. The update-available card carries the release date, what changed and the download size, and its two rows link straight to that release's installer on GitHub (`G-AcidBase-Setup-<version>.exe`) and to its notes on the product page (`gacidbase/#vX.Y.Z`). **TOOLS → CHANGE LOG** opens the full site history (`gacidbase/#changelog`); the up-to-date dialog links the running version's notes. Every outcome is decided by pure functions in `Source/UpdateCheck.h`, so the wording, the links and the version comparison are tested without a network.
 
@@ -37,7 +37,7 @@ The feed is published beside the product page in the site repository. `scripts/p
 
 ### About
 
-The header's version line (`G-AUDIO / <version>`) is a button: click it for the About card, which shows the running version and links to the [product page](https://dakagoa.github.io/GoaSynth/gacidbase/), the [source repository](https://github.com/DakaGoa/G-AcidBase) and the [current release](https://github.com/DakaGoa/G-AcidBase/releases/latest), along with how JUCE is licensed and the VST trademark note. The version on the card is read from the same constant the update check compares against, so it cannot describe a build other than the one running. Escape, the close button or clicking outside the card dismisses it.
+The header's version line (`G-AUDIO / <version>`) is a button: click it for the About card, which shows the running version and links to the [product page](https://dakagoa.com/gacidbase/), the [source repository](https://github.com/DakaGoa/G-AcidBase) and the [current release](https://github.com/DakaGoa/G-AcidBase/releases/latest), along with how JUCE is licensed and the VST trademark note. The version on the card is read from the same constant the update check compares against, so it cannot describe a build other than the one running. Escape, the close button or clicking outside the card dismisses it.
 
 ## Install / first sound
 
@@ -132,7 +132,7 @@ python scripts/package.py
 Packaging builds nothing: it gates what the build produced. It refuses to package a build older than the code it claims to contain (including `Installer/`), runs the whole ctest suite, and writes `dist/G-AcidBase-Setup-<version>.exe`, the ZIP that carries it, and the checksums buyers verify it with. To publish a release, commit first and then hand the notes to the publisher:
 
 ```bash
-python scripts/publish-release.py --tag v1.1.1 --notes-from-changelog <path to tools/gacidbase/CHANGELOG.md>
+python scripts/publish-release.py --tag v1.1.2 --notes-from-changelog <path to tools/gacidbase/CHANGELOG.md>
 python scripts/publish-release.py --verify
 ```
 

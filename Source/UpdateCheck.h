@@ -23,7 +23,7 @@ namespace gacid
 // without CMake fall back to the same string project() currently names - keep
 // the two in sync when bumping, and bump docs/gacidbase/version.json with them.
 #ifndef GACIDBASE_VERSION
- #define GACIDBASE_VERSION "1.1.1"
+ #define GACIDBASE_VERSION "1.1.2"
 #endif
 
 inline juce::String versionString() { return juce::String (GACIDBASE_VERSION); }
@@ -31,8 +31,8 @@ inline juce::String versionString() { return juce::String (GACIDBASE_VERSION); }
 // The product site, the feed it publishes, and where a release hangs its
 // install. Same origin for the first two, one path apart; the install lives on
 // GitHub because that is where the release assets are attached.
-inline constexpr const char* siteUrl = "https://dakagoa.github.io/GoaSynth/gacidbase/";
-inline constexpr const char* updateFeedUrl = "https://dakagoa.github.io/GoaSynth/gacidbase/version.json";
+inline constexpr const char* siteUrl = "https://dakagoa.com/gacidbase/";
+inline constexpr const char* updateFeedUrl = "https://dakagoa.com/gacidbase/version.json";
 inline constexpr const char* releaseDownloadBase = "https://github.com/DakaGoa/G-AcidBase/releases/download";
 inline const juce::String changeLogUrl = juce::String(siteUrl) + "#changelog";
 

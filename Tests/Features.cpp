@@ -474,7 +474,7 @@ int main()
         // Update check: the version comparison and every word of the result
         // dialog are decided as pure functions, so this needs no network and no
         // window - the fetch thread only ever calls in to them.
-        require(gacid::versionString()=="1.1.1","the built version is the one CMake's project() names");
+        require(gacid::versionString()=="1.1.2","the built version is the one CMake's project() names");
         require(gacid::compareVersions("1.1.0","1.1.0")==0,"equal versions compare equal");
         require(gacid::compareVersions("1.1.0","1.2.0")<0&&gacid::compareVersions("1.2.0","1.1.0")>0,"a minor release is offered");
         require(gacid::compareVersions("1.1.0","1.1.1")<0,"a patch release is offered too");
@@ -483,9 +483,9 @@ int main()
                 "the download link points at that release's installer, named for its version");
         require(gacid::installerAssetName("1.2.0")=="G-AcidBase-Setup-1.2.0.exe",
                 "the installer asset name carries the version it installs");
-        require(gacid::releaseNotesUrl("1.2.0")=="https://dakagoa.github.io/GoaSynth/gacidbase/#v1.2.0",
+        require(gacid::releaseNotesUrl("1.2.0")=="https://dakagoa.com/gacidbase/#v1.2.0",
                 "the notes link deep-links to the site's matching release heading");
-        require(gacid::changeLogUrl=="https://dakagoa.github.io/GoaSynth/gacidbase/#changelog",
+        require(gacid::changeLogUrl=="https://dakagoa.com/gacidbase/#changelog",
                 "Change Log opens the full site history");
         const auto feed=[](const juce::String& json){return juce::JSON::parse(json);};
         const auto full=gacid::readFeed(feed("{\"latest\":\"9.9.9\",\"released\":\"5 October 2026\",\"installer_size\":\"4.5 MB\",\"notes\":[\"first\",\"\",\"  \",\"second\",\"third\",\"fourth\",\"fifth\"]}"),gacid::versionString());
